@@ -1,33 +1,29 @@
-/* Enunciado da questão
-Leia 3 valores de ponto flutuante e efetue o 
-cálculo das raízes da equação de Bhaskara. 
-Se não for possível calcular as raízes, mostre a mensagem correspondente “Impossivel calcular”, caso haja uma divisão por 0 ou raiz de numero negativo.
+/*
+Você deve fazer um programa que leia um valor qualquer e 
+apresente uma mensagem dizendo em qual dos seguintes intervalos 
+([0,25], (25,50], (50,75], (75,100]) este valor se encontra. 
+Obviamente se o valor não estiver em nenhum destes intervalos, 
+deverá ser impressa a mensagem “Fora de intervalo”.
+
+O símbolo ( representa "maior que". Por exemplo:
+[0,25]  indica valores entre 0 e 25.0000, inclusive eles.
+(25,50] indica valores maiores que 25 Ex: 25.00001 até o valor 50.0000000
+
 Entrada
-Leia três valores de ponto flutuante (double) A, B e C.
+O arquivo de entrada contém um número com ponto flutuante qualquer.
+
 Saída
-Se não houver possibilidade de calcular as raízes,
- apresente a mensagem "Impossivel calcular". Caso contrário, 
- imprima o resultado das raízes com 5 dígitos após o ponto, com uma 
- mensagem correspondente conforme exemplo abaixo. Imprima sempre o final de 
- linha após cada mensagem.
-*/
+A saída deve ser uma mensagem conforme exemplo abaixo.
+*/let valor = parseFloat(lines.shift());
 
-var campos = lines.shift().split(' ');
-var A = parseInt(campos[0]);
-var B = parseInt(campos[1]);
-var C = parseInt(campos[2]);
-
-
-var delta = Math.pow(B, 2) - (4 * A * C);
-
-
-if (A === 0 || delta < 0) {
-    console.log("Impossivel calcular");
+if (valor >= 0 && valor <= 25.0) {
+    console.log("Intervalo [0,25]");
+} else if (valor > 25.0 && valor <= 50.0) {
+    console.log("Intervalo (25,50]");
+} else if (valor > 50.0 && valor <= 75.0) {
+    console.log("Intervalo (50,75]");
+} else if (valor > 75.0 && valor <= 100.0) {
+    console.log("Intervalo (75,100]");
 } else {
-   
-    var r1 = (-B + Math.sqrt(delta)) / (2 * A);
-    var r2 = (-B - Math.sqrt(delta)) / (2 * A);
-
-    console.log("R1 = " + r1.toFixed(5));
-    console.log("R2 = " + r2.toFixed(5));
+    console.log("Fora de intervalo");
 }

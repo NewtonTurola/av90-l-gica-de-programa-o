@@ -1,25 +1,33 @@
 /* Enunciado da questão
-Leia 4 valores inteiros A, B, C e D. A seguir, se B for maior 
-do que C e se D for maior do que A, e a soma de C com D for 
-maior que a soma de A e B e se C e D, ambos, forem positivos e 
-se a variável A for par escrever a mensagem "Valores aceitos", 
-senão escrever "Valores nao aceitos".
-
+Leia 3 valores de ponto flutuante e efetue o 
+cálculo das raízes da equação de Bhaskara. 
+Se não for possível calcular as raízes, mostre a mensagem correspondente “Impossivel calcular”, caso haja uma divisão por 0 ou raiz de numero negativo.
 Entrada
-Quatro números inteiros A, B, C e D.
-
+Leia três valores de ponto flutuante (double) A, B e C.
 Saída
-Mostre a respectiva mensagem após a validação dos valores.
+Se não houver possibilidade de calcular as raízes,
+ apresente a mensagem "Impossivel calcular". Caso contrário, 
+ imprima o resultado das raízes com 5 dígitos após o ponto, com uma 
+ mensagem correspondente conforme exemplo abaixo. Imprima sempre o final de 
+ linha após cada mensagem.
 */
 
-var valores = lines.shift().split(' ');
-var A = parseInt(valores[0]);
-var B = parseInt(valores[1]);
-var C = parseInt(valores[2]);
-var D = parseInt(valores[3]);
+var campos = lines.shift().split(' ');
+var A = parseInt(campos[0]);
+var B = parseInt(campos[1]);
+var C = parseInt(campos[2]);
 
-if (B > C && D > A && (C + D) > (A + B) && C > 0 && D > 0 && A % 2 === 0) {
-    console.log("Valores aceitos");
+
+var delta = Math.pow(B, 2) - (4 * A * C);
+
+
+if (A === 0 || delta < 0) {
+    console.log("Impossivel calcular");
 } else {
-    console.log("Valores nao aceitos");
+   
+    var r1 = (-B + Math.sqrt(delta)) / (2 * A);
+    var r2 = (-B - Math.sqrt(delta)) / (2 * A);
+
+    console.log("R1 = " + r1.toFixed(5));
+    console.log("R2 = " + r2.toFixed(5));
 }

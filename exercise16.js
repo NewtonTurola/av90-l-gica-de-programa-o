@@ -1,27 +1,27 @@
-/*enunciado da questão
-Neste problema, deve-se ler o código de uma peça 1, o número 
-de peças 1, o valor unitário de cada peça 1, o código de uma 
-peça 2, o número de peças 2 e o valor unitário de cada peça 2. 
-Após, calcule e mostre o valor a ser pago.
+/*
+Leia um valor inteiro correspondente à idade de uma pessoa 
+em dias e informe-a em anos, meses e dias Obs.: apenas para 
+facilitar o cálculo, considere todo ano com 365 dias e todo 
+mês com 30 dias. Nos casos de teste nunca haverá uma situação 
+que permite 12 meses e alguns dias, como 360, 363 ou 364. Este 
+é apenas um exercício com objetivo de 
+testar raciocínio matemático simples. 
 
-Entrada
-O arquivo de entrada contém duas linhas de dados. Em cada linha 
-haverá 3 valores, respectivamente dois inteiros e um valor com 2 casas decimais.
+Entrada 
+O arquivo de entrada contém um valor inteiro. 
 
-Saída
-A saída deverá ser uma mensagem conforme o exemplo fornecido
-abaixo, lembrando de deixar um espaço após os dois pontos e um 
-espaço após o "R$". O valor deverá ser apresentado com 2 casas após o ponto.
+Saída 
+Imprima a saída conforme exemplo fornecido.
 */
 
-var linha1 = lines.shift().split(' ');
-var codPeca1 = parseInt(linha1[0]);
-var numPecas1 = parseInt(linha1[1]);
-var valorUnitPeca1 = parseInt(linha1[2]);
-var linha2 = lines.shift().split(' ');
-var codPeca2 = parseInt(linha2[0]);
-var numPecas2 = parseInt(linha2[1]);
-var valorUnitPeca2 = parseInt(linha2[2]);
+let totalDias = parseInt(lines.shift());
 
-var total = (numPecas1 * valorUnitPeca1) + (numPecas2 * valorUnitPeca2);
-console.log("VALOR A PAGAR: R$ " + total.toFixed(2));
+let anos = Math.floor(totalDias / 365);
+let restoAnos = totalDias % 365;
+
+let meses = Math.floor(restoAnos / 30);
+let dias = restoAnos % 30;
+
+console.log(anos + " ano(s)");
+console.log(meses + " mes(es)");
+console.log(dias + " dia(s)");

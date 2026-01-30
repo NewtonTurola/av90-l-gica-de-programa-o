@@ -1,29 +1,37 @@
-/* Enunciado da questão
-Leia os quatro valores correspondentes aos eixos x e y de dois pontos 
-quaisquer no plano, p1(x1,y1) e p2(x2,y2) e calcule a distância entre eles, 
-mostrando 4 casas decimais, segundo a fórmula:
-
-Distancia =
-
+/*Enunciado questão
+Com base na tabela abaixo, escreva um programa que leia 
+o código de um item e a quantidade deste item. 
+A seguir, calcule e mostre o valor da conta a pagar.
 Entrada
-O arquivo de entrada contém duas linhas de dados. 
-A primeira linha contém dois valores de ponto flutuante: x1 y1 e a segunda 
-linha contém dois valores de ponto flutuante x2 y2.
+O arquivo de entrada contém dois valores inteiros correspondentes 
+ao código e à quantidade de um item conforme tabela acima.
 
 Saída
-Calcule e imprima o valor da distância segundo a fórmula fornecida, 
-considerando 4 casas decimais.
-*/
+O arquivo de saída deve conter a mensagem "Total: R$ " 
+seguido pelo valor a ser pago, com 2 casas após o ponto decimal.*/
 
-var p1 = lines.shift().split(' ');
-var x1 = parseInt(p1[0]);
-var y1 = parseInt(p1[1]);
+var linha = lines.shift().split(' ');
+var codigo = parseInt(linha[0]);
+var quantidade = parseInt(linha[1]);
 
-var p2 = lines.shift().split(' ');
-var x2 = parseInt(p2[0]);
-var y2 = parseInt(p2[1]);
+var preco;
+switch (codigo) {
+    case 1:
+        preco = 4.00;
+        break;
+    case 2:
+        preco = 4.50;
+        break;
+    case 3:
+        preco = 5.00;
+        break;
+    case 4:
+        preco = 2.00;
+        break;
+    case 5:
+        preco = 1.50;
+        break;
+}
 
-var distancia = Math.sqrt(
-    Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2)
-);
-console.log(distancia.toFixed(4));
+var total = preco * quantidade;
+console.log("Total: R$ " + total.toFixed(2));

@@ -1,37 +1,38 @@
-/*Enunciado questão
-Com base na tabela abaixo, escreva um programa que leia 
-o código de um item e a quantidade deste item. 
-A seguir, calcule e mostre o valor da conta a pagar.
+/*
+Leia um valor de ponto flutuante com duas casas decimais. 
+Este valor representa um valor monetário. A seguir, calcule 
+o menor número de notas e moedas possíveis no qual o valor 
+pode ser decomposto. As notas consideradas são de 100, 50, 
+20, 10, 5, 2. As moedas possíveis são de 1, 0.50, 0.25, 0.10,
+ 0.05 e 0.01. A seguir mostre a relação de notas necessárias.
+
 Entrada
-O arquivo de entrada contém dois valores inteiros correspondentes 
-ao código e à quantidade de um item conforme tabela acima.
+O arquivo de entrada contém um valor de ponto flutuante N (0 ≤ N ≤ 1000000.00).
 
 Saída
-O arquivo de saída deve conter a mensagem "Total: R$ " 
-seguido pelo valor a ser pago, com 2 casas após o ponto decimal.*/
+Imprima a quantidade mínima de notas e moedas necessárias para 
+trocar o valor inicial, conforme exemplo fornecido.
 
-var linha = lines.shift().split(' ');
-var codigo = parseInt(linha[0]);
-var quantidade = parseInt(linha[1]);
+Obs: Utilize ponto (.) para separar a parte decimal.
+*/
 
-var preco;
-switch (codigo) {
-    case 1:
-        preco = 4.00;
-        break;
-    case 2:
-        preco = 4.50;
-        break;
-    case 3:
-        preco = 5.00;
-        break;
-    case 4:
-        preco = 2.00;
-        break;
-    case 5:
-        preco = 1.50;
-        break;
+let N = parseFloat(lines.shift());
+let valor = Math.round(N * 100);
+let notas = [10000, 5000, 2000, 1000, 500, 200];
+let moedas = [100, 50, 25, 10, 5, 1];
+
+console.log("NOTAS:");
+
+for (let i = 0; i < notas.length; i++) {
+    let qtd = Math.floor(valor / notas[i]);
+    console.log(qtd + " nota(s) de R$ " + (notas[i]/100).toFixed(2));
+    valor = valor % notas[i];
 }
 
-var total = preco * quantidade;
-console.log("Total: R$ " + total.toFixed(2));
+console.log("MOEDAS:");
+
+for (let i = 0; i < moedas.length; i++) {
+    let qtd = Math.floor(valor / moedas[i]);
+    console.log(qtd + " moeda(s) de R$ " + (moedas[i]/100).toFixed(2));
+    valor = valor % moedas[i];
+}
